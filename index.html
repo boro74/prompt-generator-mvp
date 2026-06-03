@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FP向けプロンプト生成ツール</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🤖 FP向けプロンプト生成ツール</h1>
+    <button id="api-key-btn" class="btn-secondary">🔑 APIキー設定</button>
+  </header>
+
+  <div id="api-key-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Anthropic APIキー設定</h2>
+      <p>Claude APIキーを入力してください。キーはブラウザのメモリにのみ保存されます。</p>
+      <input type="password" id="api-key-input" placeholder="sk-ant-..." />
+      <div class="modal-actions">
+        <button id="api-key-save" class="btn-primary">保存</button>
+        <button id="api-key-cancel" class="btn-secondary">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="panel left-panel">
+      <section class="template-section">
+        <h2>テンプレート選択</h2>
+        <div id="template-list" class="template-list"></div>
+      </section>
+
+      <section class="variables-section">
+        <h2>変数入力</h2>
+        <div id="variables-form"></div>
+      </section>
+    </div>
+
+    <div class="panel right-panel">
+      <section class="sliders-section">
+        <h2>スライダー設定</h2>
+
+        <div class="slider-item">
+          <label>トーン</label>
+          <div class="slider-labels"><span>親しみやすい</span><span>フォーマル</span></div>
+          <input type="range" id="slider-tone" min="0" max="10" value="5" />
+        </div>
+
+        <div class="slider-item">
+          <label>専門度</label>
+          <div class="slider-labels"><span>入門向け</span><span>専門家向け</span></div>
+          <input type="range" id="slider-expertise" min="0" max="10" value="4" />
+        </div>
+
+        <div class="slider-item">
+          <label>長さ</label>
+          <div class="slider-labels"><span>簡潔</span><span>詳細</span></div>
+          <input type="range" id="slider-length" min="0" max="10" value="5" />
+        </div>
+
+        <div class="slider-item">
+          <label>具体例</label>
+          <div class="slider-labels"><span>抽象的</span><span>具体例多め</span></div>
+          <input type="range" id="slider-examples" min="0" max="10" value="6" />
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="prompt-section">
+    <h2>生成されたプロンプト</h2>
+    <textarea id="generated-prompt" readonly placeholder="テンプレートを選択すると、プロンプトが生成されます"></textarea>
+    <div class="prompt-actions">
+      <button id="copy-btn" class="btn-secondary">📋 コピー</button>
+      <button id="execute-btn" class="btn-primary">✨ Claudeで実行</button>
+      <button id="save-favorite-btn" class="btn-secondary">⭐ お気に入りに保存</button>
+    </div>
+  </section>
+
+  <section class="response-section">
+    <h2>Claudeの回答</h2>
+    <div id="claude-response" class="response-box">
+      <span class="placeholder">「Claudeで実行」ボタンを押すと、ここに回答が表示されます</span>
+    </div>
+  </section>
+
+  <section class="favorites-section">
+    <h2>⭐ お気に入り</h2>
+    <div id="favorites-list" class="favorites-list"></div>
+  </section>
+
+  <script src="templates.js"></script>
+  <script src="favorites.js"></script>
+  <script src="claude-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
